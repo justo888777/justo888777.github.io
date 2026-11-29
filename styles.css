@@ -1,0 +1,1155 @@
+/* ==========================================================================
+   Hydrographic Atlas & Scientific Monograph — Stylesheet (v3)
+   ========================================================================== */
+
+:root {
+  --paper: #f5f7f6;
+  --surface: #ffffff;
+  --wash: #eaf0ee;
+  --hero-bg: #0b1f26;
+  --hero-elevated: #112a33;
+  --ink: #0f2229;
+  --muted: #465c63;
+  --ink-light: #eef5f3;
+  --muted-light: #a5c0ba;
+  --accent: #0f5c54;
+  --accent-hover: #0a4640;
+  --teal-bright: #5cc8bc;
+  --ochre: #b46927;
+  --line: #d2ddd9;
+  --line-dark: rgba(188, 226, 212, 0.16);
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --content: 1160px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 190ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, figure, dl, dd {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.32;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  transition: color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ochre);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: min(var(--content), calc(100% - 72px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(11, 31, 38, 0.22);
+  transform: translateY(-220%);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Site Header (Borderless over Hero Stage, Frosted on Scroll)
+   ========================================================================== */
+
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  color: var(--ink-light);
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+html.js-ready .site-header {
+  position: fixed;
+}
+
+.site-header.is-scrolled {
+  background: rgba(245, 247, 246, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark:hover {
+  color: inherit;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: rgba(92, 200, 188, 0.14);
+  border: 1px solid rgba(92, 200, 188, 0.32);
+  color: var(--teal-bright);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+
+.site-header.is-scrolled .brand-icon {
+  background: var(--hero-bg);
+  border-color: var(--hero-bg);
+  color: var(--teal-bright);
+}
+
+.wordmark-text {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.wordmark-text small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted-light);
+  letter-spacing: 0.01em;
+  margin-top: 2px;
+}
+
+.site-header.is-scrolled .wordmark-text small {
+  color: var(--muted);
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 28px);
+  flex-wrap: nowrap;
+}
+
+.site-header nav a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: rgba(238, 245, 243, 0.86);
+  white-space: nowrap;
+  position: relative;
+  padding-block: 4px;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="location"] {
+  color: #ffffff;
+}
+
+.site-header nav a[aria-current="location"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--teal-bright);
+}
+
+.site-header.is-scrolled nav a {
+  color: var(--muted);
+}
+
+.site-header.is-scrolled nav a:hover,
+.site-header.is-scrolled nav a[aria-current="location"] {
+  color: var(--ink);
+}
+
+.site-header.is-scrolled nav a[aria-current="location"]::after {
+  background: var(--accent);
+}
+
+.site-header nav a.language {
+  border: 1px solid rgba(92, 200, 188, 0.38);
+  border-radius: 5px;
+  padding: 5px 11px;
+  color: var(--teal-bright);
+  font-weight: 600;
+}
+
+.site-header nav a.language:hover {
+  background: rgba(92, 200, 188, 0.14);
+  color: #ffffff;
+}
+
+.site-header.is-scrolled nav a.language {
+  border-color: #a9c4bc;
+  color: var(--accent);
+}
+
+.site-header.is-scrolled nav a.language:hover {
+  background: var(--wash);
+  color: var(--accent-hover);
+}
+
+/* ==========================================================================
+   Full-Bleed Hero Stage
+   ========================================================================== */
+
+.hero-stage {
+  background: var(--hero-bg);
+  background-image:
+    radial-gradient(ellipse 75% 60% at 78% 36%, rgba(22, 74, 82, 0.55), transparent 70%),
+    linear-gradient(180deg, #0b1f26 0%, #0d252e 100%);
+  color: var(--ink-light);
+  padding-top: 88px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: clamp(36px, 5.2vw, 68px);
+}
+
+.identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted-light);
+}
+
+.identity::before {
+  content: "";
+  width: 22px;
+  height: 1.5px;
+  background: var(--teal-bright);
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.1vw, 3.45rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  margin-top: 16px;
+  color: #f6faf9;
+}
+
+html[lang="en"] h1 {
+  font-size: clamp(2.3rem, 4.1vw, 3.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--teal-bright);
+}
+
+html[lang="en"] h1 em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.intro {
+  color: #c1d4cf;
+  max-width: 58ch;
+  margin-top: 20px;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 28px;
+}
+
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 19px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.hero-actions .primary {
+  background: var(--teal-bright);
+  color: #081c22;
+}
+
+.hero-actions .primary:hover {
+  background: #7cd8cd;
+  color: #081c22;
+}
+
+.hero-actions .secondary {
+  border: 1px solid rgba(188, 226, 212, 0.34);
+  color: var(--ink-light);
+}
+
+.hero-actions .secondary:hover {
+  background: rgba(92, 200, 188, 0.12);
+  border-color: var(--teal-bright);
+  color: #ffffff;
+}
+
+.profiles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 22px;
+}
+
+.profiles a {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted-light);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+}
+
+.profiles a:hover {
+  color: var(--teal-bright);
+  border-bottom-color: var(--teal-bright);
+}
+
+.hero-figure {
+  background: rgba(17, 42, 51, 0.65);
+  border: 1px solid var(--line-dark);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 56px -34px rgba(0, 0, 0, 0.65);
+}
+
+.figure-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px 6px;
+  font-size: 0.78rem;
+  color: var(--muted-light);
+  font-weight: 500;
+}
+
+.hero-figure img {
+  width: 100%;
+  margin: -6px 0 -10px;
+}
+
+.figure-bottom {
+  padding: 12px 20px 18px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.figure-bottom p {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-light);
+}
+
+.figure-bottom figcaption {
+  font-size: 0.76rem;
+  color: var(--muted-light);
+  margin-top: 3px;
+}
+
+/* Bottom metadata strip inside the Hero Stage */
+.hero-strip {
+  border-top: 1px solid var(--line-dark);
+  background: rgba(8, 22, 28, 0.45);
+}
+
+.hero-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding-block: 18px;
+}
+
+.hero-strip-item dt {
+  font-size: 0.76rem;
+  color: var(--teal-bright);
+  font-weight: 600;
+}
+
+.hero-strip-item dd {
+  font-size: 0.88rem;
+  color: #d6e6e1;
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   Shared Editorial Section Structure
+   ========================================================================== */
+
+.section {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(52px, 6.2vw, 84px);
+}
+
+.section-first {
+  border-top: none;
+}
+
+.section-band {
+  background: var(--wash);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(48px, 5.8vw, 76px);
+}
+
+.section-head {
+  margin-bottom: 34px;
+  max-width: 64ch;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.section-num {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+}
+
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.9vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.section-head > p {
+  font-size: 0.98rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   01 / Research Interests — Open 2x2 Ruled Ledger
+   ========================================================================== */
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.interest {
+  padding: 26px 28px 28px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.interest:nth-child(2n) {
+  padding-left: 28px;
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+.index {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  padding-top: 3px;
+}
+
+.interest-body h3 {
+  font-size: 1.12rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.interest-topic {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.interest-body p:last-child {
+  color: var(--muted);
+  font-size: 0.93rem;
+  margin-top: 10px;
+  max-width: 52ch;
+}
+
+/* ==========================================================================
+   02 / Selected Projects — Editorial Ruled Spreads
+   ========================================================================== */
+
+.project-list {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.86fr) minmax(0, 1.34fr);
+  gap: clamp(22px, 3.6vw, 44px);
+  padding-block: 30px;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+
+.project-figure {
+  min-width: 0;
+}
+
+.project-figure-frame {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--wash);
+  transition: transform var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+
+.project:hover .project-figure-frame {
+  border-color: #9ab9b0;
+  transform: translateY(-2px);
+}
+
+.project-figure img {
+  width: 100%;
+}
+
+.project-figure figcaption {
+  color: var(--muted);
+  font-size: 0.74rem;
+  margin-top: 7px;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--ink);
+  background: var(--wash);
+  border: 1px solid var(--line);
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.status-ochre::before {
+  background: var(--ochre);
+}
+
+.project h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.24rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.project-copy > p:not(.tags) {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 10px;
+  max-width: 62ch;
+}
+
+.tags {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-top: 14px;
+}
+
+.tags a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   03 / Publications & Outputs — Featured Plate + Architectural Ledger
+   ========================================================================== */
+
+.pub-grid {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: clamp(24px, 3.6vw, 44px);
+  align-items: start;
+}
+
+.publication {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 7px;
+  padding: clamp(22px, 3vw, 32px);
+}
+
+.pub-label {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-label span {
+  color: #9cb2ab;
+  margin-inline: 4px;
+}
+
+.publication h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 1.9vw, 1.42rem);
+  font-weight: 500;
+  line-height: 1.42;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.publication h3 a {
+  text-decoration: none;
+}
+
+.publication h3 a:hover {
+  text-decoration: underline;
+}
+
+.authors,
+.journal {
+  font-size: 0.92rem;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.authors strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.authors sup {
+  font-size: 0.72em;
+}
+
+.equal {
+  font-size: 0.82rem;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.doi {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.ongoing {
+  padding-top: 4px;
+}
+
+.ongoing > h3 {
+  font-size: 1.08rem;
+  font-weight: 650;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.ongoing article {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+
+.ongoing article:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ongoing h4 {
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.44;
+  color: var(--ink);
+}
+
+.ongoing article p:not(.output-meta) {
+  font-size: 0.89rem;
+  color: var(--muted);
+  margin-top: 6px;
+  max-width: 56ch;
+}
+
+/* Two-column Architectural Ledger for Patents, Software, and Case Study */
+.output-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3.6vw, 44px);
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.ledger-col {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.output-group {
+  min-width: 0;
+}
+
+.output-group > h3 {
+  font-size: 1.08rem;
+  font-weight: 650;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+.output-group article {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+
+.output-group article:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.output-group h4 {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.output-group article > p:not(.output-meta):not(.output-id) {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.89rem;
+  max-width: 56ch;
+}
+
+.output-id {
+  margin-top: 7px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.output-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0 0 6px;
+  font-size: 0.81rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   04 / Methods & Tools — Full-Bleed Wash Band
+   ========================================================================== */
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.method-grid > div {
+  border-top: 2px solid var(--accent);
+  padding-top: 14px;
+}
+
+.method-grid dt {
+  font-weight: 650;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.method-grid dd {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   05 / Education — Asymmetric Spread
+   ========================================================================== */
+
+.education {
+  display: grid;
+  grid-template-columns: 0.9fr 2fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
+.education .section-head {
+  margin-bottom: 0;
+}
+
+.edu-list {
+  display: grid;
+}
+
+.edu-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.edu-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.edu-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  height: 52px;
+  border-radius: 7px;
+  border: 1px solid #b8cbc3;
+  background: var(--wash);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.edu-item h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.edu-item .degree {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.edu-item p:not(.degree) {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Site Footer — Deep Marine Closing Band
+   ========================================================================== */
+
+.site-footer {
+  background: var(--hero-bg);
+  color: var(--ink-light);
+  padding-block: 34px 40px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+}
+
+.footer-brand strong {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.footer-brand p {
+  font-size: 0.82rem;
+  color: var(--muted-light);
+  margin-top: 4px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+
+.footer-links a {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--muted-light);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--teal-bright);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Progressive Enhancement Scroll Reveal
+   ========================================================================== */
+
+html.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+}
+
+html.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .hero {
+    gap: 32px;
+  }
+
+  .method-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .education {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 780px) {
+  .wrap {
+    width: calc(100% - 40px);
+  }
+
+  .header-inner {
+    min-height: auto;
+    padding-block: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .site-header nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .hero-stage {
+    padding-top: 112px;
+  }
+
+  .hero,
+  .project,
+  .pub-grid,
+  .output-ledger,
+  .interest-grid,
+  .hero-strip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .interest,
+  .interest:nth-child(2n) {
+    padding: 20px 0;
+    border-left: none;
+  }
+
+  .hero-figure {
+    max-width: 520px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 460px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .method-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hero-actions a {
+    padding: 10px 14px;
+  }
+}
+
+/* ==========================================================================
+   Accessibility & Print
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  html.js-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .site-header,
+  .hero-actions,
+  .skip-link,
+  .footer-links a[href="#home"] {
+    display: none !important;
+  }
+
+  .hero-stage,
+  .site-footer,
+  .section-band {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding-top: 0 !important;
+  }
+
+  .hero-stage h1,
+  .hero-stage .intro,
+  .hero-stage .identity,
+  .hero-strip-item dd {
+    color: #000000 !important;
+  }
+
+  .section,
+  .project,
+  .publication {
+    break-inside: avoid;
+  }
+}

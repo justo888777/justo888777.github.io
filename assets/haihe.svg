@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" role="img" aria-label="River network and observation constraints schematic">
+  <rect width="520" height="260" fill="#eaf0ee"/>
+  <!-- Spatial grid -->
+  <g stroke="#cedad6" fill="none" stroke-width="1">
+    <path d="M0 52H520M0 104H520M0 156H520M0 208H520M65 0V260M130 0V260M195 0V260M260 0V260M325 0V260M390 0V260M455 0V260"/>
+  </g>
+  <!-- Sub-basin HRU / catchment polygons -->
+  <g fill="#d9e7e2" stroke="#8ab2a7" stroke-width="1.35">
+    <path d="m66 78 56-39 63 24 28-17 68 37 61-19 74 47-13 68-64 34-66-11-43 18-48-36-78 5-43-62z"/>
+    <path d="m122 39 23 72 68-65M145 111l37 73 48-69 43 87M281 83l-51 32 43 87M342 64l-20 71 81 44M322 135l-49 67" fill="none"/>
+  </g>
+  <!-- River routing -->
+  <g fill="none" stroke="#0f5c54" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 75 145 111 230 115 273 202 351 218 416 188"/>
+    <path d="M230 115l51-32M322 135l-49 67M322 135l58-34M145 111l-11 46" stroke-width="2.4"/>
+  </g>
+  <!-- Hydrological gauges -->
+  <g fill="#0f5c54" stroke="#ffffff" stroke-width="1.8">
+    <circle cx="145" cy="111" r="5"/>
+    <circle cx="230" cy="115" r="5"/>
+    <circle cx="273" cy="202" r="5"/>
+    <circle cx="322" cy="135" r="5"/>
+  </g>
+  <!-- Reservoir control nodes -->
+  <g fill="#b46927" stroke="#ffffff" stroke-width="1.4">
+    <rect x="275" y="76" width="12" height="12" rx="2"/>
+    <rect x="374" y="94" width="12" height="12" rx="2"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#2c444b" font-weight="600">
+    <text x="18" y="244">Sub-basin network &amp; gauges</text>
+    <text x="418" y="244" fill="#465c63">Schematic</text>
+  </g>
+</svg>

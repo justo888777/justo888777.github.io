@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" role="img" aria-label="Source to river to lake conceptual schematic">
+  <rect width="520" height="260" fill="#eaf0ee"/>
+  <!-- Topographic contour bands -->
+  <g fill="none" stroke="#c3d4ce" stroke-width="1.25">
+    <path d="M0 74Q95 16 182 60T350 44T520 35"/>
+    <path d="M0 92Q95 34 182 78T350 62T520 53"/>
+    <path d="M0 110Q95 52 182 96T350 80T520 71"/>
+    <path d="M0 128Q95 70 182 114T350 98T520 89"/>
+    <path d="M0 146Q95 88 182 132T350 116T520 107"/>
+    <path d="M0 164Q95 106 182 150T350 134T520 125"/>
+    <path d="M0 182Q95 124 182 168T350 152T520 143"/>
+    <path d="M0 200Q95 142 182 186T350 170T520 161"/>
+  </g>
+  <!-- Tributary and mainstem routing -->
+  <g fill="none" stroke="#0f5c54" stroke-linecap="round">
+    <path stroke-width="3.8" d="M48 28Q88 60 134 72T212 115L260 146M298 24Q279 72 246 86T260 146M428 44Q375 76 350 104L306 150"/>
+    <path stroke-width="1.8" opacity=".82" d="M116 24 134 72M178 30 193 96M377 25 375 76M451 100 350 104"/>
+  </g>
+  <!-- Regulated lake body -->
+  <path d="M259 125C226 133 230 164 251 173S254 216 289 224 354 196 338 176 303 161 306 141 282 116 259 125Z" fill="#5cc8bc" fill-opacity=".42" stroke="#0f5c54" stroke-width="1.8"/>
+  <g fill="#f5f7f6" opacity=".75">
+    <path d="M245 153 315 156l11 7-76-3zM260 183l69 3 3 5-67-3z"/>
+  </g>
+  <!-- Emission & sampling nodes -->
+  <g fill="#b46927" stroke="#ffffff" stroke-width="1.8">
+    <circle cx="134" cy="72" r="5"/>
+    <circle cx="246" cy="86" r="5"/>
+    <circle cx="350" cy="104" r="5"/>
+    <circle cx="213" cy="116" r="5"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#2c444b" font-weight="600">
+    <text x="18" y="242">Source → River → Lake</text>
+    <text x="418" y="242" fill="#465c63">Schematic</text>
+  </g>
+</svg>

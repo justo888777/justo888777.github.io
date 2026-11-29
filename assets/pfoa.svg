@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" role="img" aria-label="Electrocatalytic flow-through porous membrane schematic">
+  <rect width="520" height="260" fill="#eaf0ee"/>
+  <!-- Flow field lines -->
+  <g fill="none" stroke="#8eb6ae" stroke-width="1.5" stroke-linecap="round">
+    <path d="M44 68h140m-10-5 10 5-10 5"/>
+    <path d="M44 128h140m-10-5 10 5-10 5"/>
+    <path d="M44 188h140m-10-5 10 5-10 5"/>
+    <path d="M336 68h140m-10-5 10 5-10 5"/>
+    <path d="M336 128h140m-10-5 10 5-10 5"/>
+    <path d="M336 188h140m-10-5 10 5-10 5"/>
+  </g>
+  <!-- Porous electrode substrate -->
+  <rect x="200" y="34" width="120" height="184" rx="8" fill="#0b1f26" stroke="#0f5c54" stroke-width="1.6"/>
+  <!-- Flow-through pore channels -->
+  <g stroke="#5cc8bc" stroke-width="3.2" stroke-linecap="round" opacity=".72">
+    <path d="M204 68h112"/>
+    <path d="M204 128h112"/>
+    <path d="M204 188h112"/>
+  </g>
+  <!-- Sputter-coated Cu/Co nanoparticles -->
+  <g fill="#b46927" stroke="#f5f7f6" stroke-width="1.1">
+    <circle cx="228" cy="59" r="5.2"/>
+    <circle cx="264" cy="77" r="4.8"/>
+    <circle cx="294" cy="58" r="5"/>
+    <circle cx="236" cy="119" r="5"/>
+    <circle cx="272" cy="137" r="5.4"/>
+    <circle cx="298" cy="118" r="4.6"/>
+    <circle cx="226" cy="179" r="4.8"/>
+    <circle cx="258" cy="197" r="5.2"/>
+    <circle cx="292" cy="178" r="5"/>
+  </g>
+  <!-- Incoming PFOA & degraded effluent markers -->
+  <g fill="#0f5c54">
+    <circle cx="98" cy="54" r="4"/>
+    <circle cx="132" cy="114" r="4"/>
+    <circle cx="88" cy="174" r="4"/>
+  </g>
+  <g fill="#5cc8bc" stroke="#0f5c54" stroke-width="1.2">
+    <circle cx="388" cy="54" r="3"/>
+    <circle cx="424" cy="114" r="3"/>
+    <circle cx="394" cy="174" r="3"/>
+  </g>
+  <!-- Labels -->
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#2c444b" font-weight="600">
+    <text x="64" y="42">PFOA feed</text>
+    <text x="218" y="25" fill="#0f5c54">Cu/Co membrane</text>
+    <text x="368" y="42">Degraded flow</text>
+    <text x="18" y="244">Flow-through electrocatalysis</text>
+    <text x="418" y="244" fill="#465c63">Schematic</text>
+  </g>
+</svg>

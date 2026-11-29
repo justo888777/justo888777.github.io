@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" role="img" aria-label="Iterative modeling workflow schematic">
+  <rect width="520" height="260" fill="#eaf0ee"/>
+  <!-- Connecting flow paths -->
+  <g fill="none" stroke="#0f5c54" stroke-width="1.8">
+    <path d="M164 76h36M318 76h36M413 104v58h-96M200 162h-36M107 134v-30"/>
+    <path d="m193 72 7 4-7 4m154-8 7 4-7 4m-23 78-7 4 7 4m-153-8-7 4 7 4m-64-52 4-7 4 7"/>
+  </g>
+  <!-- Workflow nodes -->
+  <g fill="#ffffff" stroke="#a6beb6" stroke-width="1.4">
+    <rect x="48" y="48" width="116" height="56" rx="6"/>
+    <rect x="200" y="48" width="118" height="56" rx="6"/>
+    <rect x="354" y="48" width="118" height="56" rx="6"/>
+    <rect x="200" y="134" width="118" height="56" rx="6"/>
+    <rect x="48" y="134" width="116" height="56" rx="6"/>
+  </g>
+  <!-- Accent top ticks on active diagnostic nodes -->
+  <g fill="#0f5c54">
+    <rect x="200" y="48" width="118" height="4" rx="2"/>
+    <rect x="200" y="134" width="118" height="4" rx="2"/>
+  </g>
+  <circle cx="460" cy="60" r="4" fill="#b46927"/>
+  <!-- Node titles -->
+  <g font-family="system-ui, sans-serif" font-size="11.5" text-anchor="middle" fill="#0f2229" font-weight="600">
+    <text x="106" y="81">Inputs</text>
+    <text x="259" y="81">Simulate</text>
+    <text x="413" y="81">Diagnose</text>
+    <text x="259" y="167">Validate</text>
+    <text x="106" y="167">Update</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#2c444b" font-weight="600">
+    <text x="18" y="242">Iterative calibration &amp; diagnosis</text>
+    <text x="418" y="242" fill="#465c63">Schematic</text>
+  </g>
+</svg>
